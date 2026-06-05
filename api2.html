@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensaje Aleatorio</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .mensaje-box {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        #mensaje {
+            font-size: 1.2rem;
+            color: #555;
+            font-style: italic;
+            transition: opacity 0.3s ease;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Tu mensaje del día:</h1>
+        <div class="mensaje-box">
+            <p id="mensaje">Cargando inspiración...</p>
+        </div>
+        <button onclick="generarMensaje()">Ver otro mensaje</button>
+    </div>
+
+    <script>
+        // Lista de mensajes aleatorios (puedes agregar los que quieras)
+        const mensajes = [
+            "¡Hoy es un gran día para programar algo genial!",
+            "El único modo de hacer un gran trabajo es amar lo que haces.",
+            "No te preocupes si no funciona a la primera, para eso existe el debugging.",
+            "La persistencia supera al talento casi siempre.",
+            "Tu futuro depende de lo que hagas hoy, no mañana.",
+            "Menos es más. Mantén tu código y tu vida simples.",
+            "¡Error 404: Café no encontrado! Por favor, recarga tu taza."
+        ];
+
+        function generarMensaje() {
+            const elementoMensaje = document.getElementById("mensaje");
+            
+            // Elegir un índice aleatorio del array
+            const indiceAleatorio = Math.floor(Math.random() * mensajes.length);
+            
+            // Cambiar el texto del elemento HTML
+            elementoMensaje.textContent = mensajes[indiceAleatorio];
+        }
+
+        // Ejecutar la función al cargar la página por primera vez
+        window.onload = generarMensaje;
+    </script>
+
+</body>
+</html>
